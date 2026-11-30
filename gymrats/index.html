@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GymRats 3.0 · Time do Porto</title>
+  <meta name="description" content="Garanta sua vaga no GymRats 3.0, o desafio do Time do Porto.">
+  <meta name="theme-color" content="#000000">
+  <!-- Página temporária para a lista de espera do GymRats 3.0 -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #C0392B;
+      --red-dark: #9E2E23;
+      --orange: #F04C22;
+      --black: #000;
+      --card: #151515;
+      --border: #2A2A2A;
+      --muted: #A3A3A3;
+      --white: #fff;
+      --font-head: "Oswald", "Arial Narrow", Impact, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, p, ul, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    img, svg { display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+    [hidden] { display: none !important; }
+
+    h1, h2, .btn, .kicker, .field__label {
+      font-family: var(--font-head);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .01em;
+    }
+
+    .page {
+      max-width: 520px;
+      margin-inline: auto;
+      padding: 28px 20px 40px;
+    }
+
+    .head { text-align: center; }
+    .kicker {
+      display: inline-block;
+      padding: .3em .9em;
+      border-radius: 999px;
+      background: var(--red);
+      font-size: .85rem;
+      letter-spacing: .08em;
+    }
+    .title {
+      margin-top: 12px;
+      font-size: clamp(2.6rem, 13vw, 3.6rem);
+      line-height: 1;
+    }
+    .title span { color: var(--orange); }
+    .lead { margin-top: 12px; color: rgba(255, 255, 255, .85); }
+
+    .photo {
+      margin: 22px auto 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 3px solid var(--red);
+      box-shadow: 0 20px 50px -18px rgba(192, 57, 43, .9);
+    }
+    .photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 12%; }
+
+    .perks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: .92rem;
+      line-height: 1.3;
+    }
+    .perk__icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--black);
+    }
+
+    .card {
+      margin-top: 16px;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .card__title { font-size: 1.5rem; line-height: 1.15; }
+    .card__lead { margin-top: 6px; color: var(--muted); font-size: .95rem; }
+
+    .field { margin-top: 20px; }
+    .field__label { display: block; margin-bottom: 8px; font-size: 1.05rem; letter-spacing: .03em; }
+    .field input {
+      width: 100%;
+      min-height: 54px;
+      padding: 0 16px;
+      border: 2px solid #333;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 1.05rem; /* >= 16px evita zoom no iPhone */
+      color: var(--white);
+      background: #0B0B0B;
+    }
+    .field input::placeholder { color: #6B6B6B; }
+    .field input:focus { outline: none; border-color: var(--orange); }
+
+    .error { margin-top: 14px; color: #FF8A7A; font-size: .95rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6em;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 24px;
+      padding: .8em 1.4em;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-size: 1.1rem;
+      letter-spacing: .04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s var(--ease);
+    }
+    .btn:active { transform: scale(.98); }
+    .btn--red { background: var(--red); color: var(--white); box-shadow: 0 12px 28px -12px rgba(192, 57, 43, .9); }
+    .btn--red:hover { background: var(--red-dark); }
+    .btn--ghost { background: transparent; border-color: #444; color: var(--white); }
+    .btn--ghost:hover { border-color: var(--white); }
+    .btn[disabled] { opacity: .6; cursor: progress; }
+    .btn svg { width: 22px; height: 22px; }
+
+    .done { text-align: center; }
+    .done:focus { outline: none; }
+    .done h2 { font-size: 1.7rem; line-height: 1.15; }
+    .done h2 span { color: var(--orange); }
+    .done p { margin-top: 10px; color: rgba(255, 255, 255, .85); }
+    .done .btn + .btn { margin-top: 12px; }
+
+    .foot {
+      margin-top: 28px;
+      text-align: center;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .foot a { color: var(--white); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <span class="kicker">Time do Porto</span>
+      <h1 class="title">GymRats <span>3.0</span></h1>
+      <p class="lead">O desafio do Time do Porto vai começar de novo. Deixe seu nome e telefone para garantir sua vaga.</p>
+    </header>
+
+    <figure class="photo">
+      <img src="../assets/lucas_gymrats_web.jpg?v=1" alt="Lucas Porto apontando para a câmera" width="800" height="1000">
+    </figure>
+
+    <ul class="perks" role="list">
+      <li class="perk">
+        <span class="perk__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+        </span>
+        Premiação exclusiva
+      </li>
+      <li class="perk">
+        <span class="perk__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+        </span>
+        Brindes de patrocinadores
+      </li>
+    </ul>
+
+    <div class="card">
+      <form id="form" novalidate>
+        <h2 class="card__title">Quero participar</h2>
+        <p class="card__lead">O Lucas vai confirmar sua vaga pelo WhatsApp.</p>
+
+        <div class="field">
+          <label class="field__label" for="nome">Seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="telefone">Telefone (WhatsApp)</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(61) 99999-9999" required>
+        </div>
+
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <button class="btn btn--red" type="submit">Garantir minha vaga</button>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <h2>Apenas mais um passo para <span>garantir sua vaga</span></h2>
+        <p>Entre no Time do Porto no WhatsApp para receber as informações do desafio e a data de início.</p>
+        <a class="btn btn--red" href="https://chat.whatsapp.com/D8VZ9RCraKYHn0KsHyFJtZ" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+          Entrar no Time do Porto
+        </a>
+        <button class="btn btn--ghost" type="button" id="again">Inscrever outra pessoa</button>
+      </div>
+    </div>
+
+    <p class="foot">© 2026 Lucas Porto · <a href="https://instagram.com/oportopersonal" target="_blank" rel="noopener">@oportopersonal</a></p>
+  </main>
+
+  <script>
+    // Envia direto para o Google Form (respostas vão para a planilha ligada a ele).
+    // Se as perguntas do formulário mudarem, os "entry." abaixo precisam ser atualizados.
+    var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScmzUSdZN-HdXDnjeyVrJdisB8flXIhCcYyOcOVHpc6ZvkQPQ/formResponse';
+    var ENTRY_NOME = 'entry.841850619';
+    var ENTRY_TELEFONE = 'entry.114380963';
+
+    var form = document.getElementById('form');
+    var error = document.getElementById('error');
+    var done = document.getElementById('done');
+    var btn = form.querySelector('button[type="submit"]');
+
+    function showError(msg, field) {
+      error.textContent = msg;
+      error.hidden = false;
+      if (field) field.focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      error.hidden = true;
+
+      var nome = form.nome.value.trim();
+      var telefone = form.telefone.value.trim();
+      if (!nome) return showError('Escreva seu nome.', form.nome);
+      if (telefone.replace(/\D/g, '').length < 8) return showError('Informe seu telefone com DDD.', form.telefone);
+
+      var data = new URLSearchParams();
+      data.append(ENTRY_NOME, nome);
+      data.append(ENTRY_TELEFONE, telefone);
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando…';
+
+      // no-cors: o Google não deixa ler a resposta, então só sabemos se a rede falhou.
+      fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () {
+          form.hidden = true;
+          done.hidden = false;
+          done.focus();
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+        .catch(function () {
+          showError('Não foi possível enviar. Verifique a internet e tente de novo.');
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = 'Garantir minha vaga';
+        });
+    });
+
+    document.getElementById('again').addEventListener('click', function () {
+      form.reset();
+      done.hidden = true;
+      form.hidden = false;
+      form.nome.focus();
+    });
+  </script>
+</body>
+</html>
