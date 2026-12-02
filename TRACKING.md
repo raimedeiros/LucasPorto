@@ -2,7 +2,7 @@
 
 Propriedade: `G-3M9JLKCE6S` · Domínio: **lucasporto.fit**
 
-O GA é carregado assim que a página abre (`assets/consent.js`), antes da escolha no aviso de cookies. Quem clica em **Recusar** tem o GA desligado na hora e não é mais rastreado nas próximas visitas. Todos os eventos abaixo saem de um único listener em `assets/track.js`.
+O GA é carregado assim que a página abre (`assets/analytics.js`). Não há aviso de cookies; quem desativa o GA na página de Privacidade não é mais rastreado naquele navegador. Todos os eventos abaixo saem de um único listener em `assets/track.js`.
 
 ## Eventos
 
@@ -44,7 +44,7 @@ Os links da bio que vão ao WhatsApp (`time_do_porto` e `whatsapp`) disparam **o
 Os eventos usam `transport_type: 'beacon'`. Links que abrem na mesma aba (ex.: `velocity` e `site` na bio) seguram a navegação até o GA confirmar o envio (`event_callback`) ou por no máximo 300 ms.
 
 ## Página /qr/
-- Sem GA (não carrega `consent.js`), para não contar as vezes que o Lucas abre a página para mostrar o QR Code.
+- Sem GA (não carrega `analytics.js`), para não contar as vezes que o Lucas abre a página para mostrar o QR Code.
 - `<meta name="robots" content="noindex, nofollow">`.
 - Nenhuma página pública tem link para `/qr/`. O site não tem sitemap.
 

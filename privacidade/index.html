@@ -25,7 +25,6 @@
 
     <h2>O que coletamos</h2>
     <p>Este site não tem cadastro nem formulários. Usamos o Google Analytics, ativado assim que você abre o site, para saber, de forma agregada, quantas pessoas visitam o site, quais páginas são vistas, de onde vêm as visitas (cidade aproximada, tipo de aparelho e navegador) e quais botões são clicados, como os de WhatsApp.</p>
-    <p>Se você <strong>recusar</strong> no aviso de cookies, o Google Analytics é desligado na hora, os cookies dele são apagados deste navegador e ele não é mais carregado nas próximas visitas.</p>
 
     <h2>Para que usamos</h2>
     <p>Só para entender o que funciona no site e melhorá-lo. Os dados não são vendidos nem usados para anúncios.</p>
@@ -34,8 +33,9 @@
     <p>As fontes do site são carregadas do Google Fonts. Ao clicar em links de WhatsApp, Instagram ou Spotify, você vai para esses serviços, que têm as próprias políticas de privacidade.</p>
 
     <h2>Sua escolha</h2>
-    <p>Você pode mudar sua decisão a qualquer momento. Ao alterar a preferência, os cookies do Google Analytics são apagados deste navegador e o aviso aparece de novo.</p>
-    <button type="button" class="back legal__btn" onclick="window.lpConsent && window.lpConsent.reset()">Alterar preferência de cookies</button>
+    <p>Se não quiser ser contado, desative o Google Analytics abaixo. Os cookies dele são apagados deste navegador e ele não é mais carregado nas próximas visitas. Você pode reativar quando quiser.</p>
+    <p class="legal__status" id="ga-status" aria-live="polite"></p>
+    <button type="button" class="back legal__btn" id="ga-toggle" hidden></button>
 
     <h2>Contato</h2>
     <p>Dúvidas ou pedidos sobre seus dados: fale com Lucas Porto pelo <a class="js-wa" data-section="contato" data-wa-text="" href="https://instagram.com/oportopersonal" target="_blank" rel="noopener">WhatsApp</a> ou pelo Instagram <a href="https://instagram.com/oportopersonal" target="_blank" rel="noopener">@oportopersonal</a>.</p>
@@ -43,6 +43,27 @@
 
   <script src="../assets/wa.js?v=1" defer></script>
   <script src="../assets/track.js?v=1" defer></script>
-  <script src="../assets/consent.js?v=4" data-privacy="./" defer></script>
+  <script src="../assets/analytics.js?v=1" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('ga-toggle');
+      var status = document.getElementById('ga-status');
+      if (!window.lpAnalytics) return;
+      function render() {
+        var off = window.lpAnalytics.isDisabled();
+        status.textContent = off
+          ? 'O Google Analytics está desativado neste navegador.'
+          : 'O Google Analytics está ativo neste navegador.';
+        btn.textContent = off ? 'Reativar o Google Analytics' : 'Desativar o Google Analytics';
+        btn.hidden = false;
+      }
+      btn.addEventListener('click', function () {
+        if (window.lpAnalytics.isDisabled()) window.lpAnalytics.enable();
+        else window.lpAnalytics.disable();
+        render();
+      });
+      render();
+    });
+  </script>
 </body>
 </html>

@@ -3,8 +3,8 @@
    - whatsapp_click  → links de WhatsApp (classe js-wa, wa.me, api.whatsapp.com
                        e grupos chat.whatsapp.com). Parâmetros: page, section, plano
    - bio_link_click  → links da /bio/ com data-link-name. Parâmetro: link_name
-   - Só envia se o GA estiver ativo (pessoa aceitou os cookies; ver consent.js).
-   - Carregar DEPOIS de wa.js e ANTES de consent.js (ordem dos listeners).
+   - Só envia se o GA estiver ativo (ver analytics.js; quem desativou na página de Privacidade não é rastreado).
+   - Carregar DEPOIS de wa.js e ANTES de analytics.js (ordem dos listeners).
    Detalhes em TRACKING.md.
    ========================================================== */
 (function () {
@@ -28,7 +28,7 @@
   }
 
   document.addEventListener('click', function (e) {
-    if (typeof window.gtag !== 'function') return; // sem consentimento: não rastreia
+    if (typeof window.gtag !== 'function') return; // GA desativado: não rastreia
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
 
