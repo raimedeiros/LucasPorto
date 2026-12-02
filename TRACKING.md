@@ -2,7 +2,7 @@
 
 Propriedade: `G-3M9JLKCE6S` · Domínio: **lucasporto.fit**
 
-O GA só é carregado depois que a pessoa clica em **Aceitar** no aviso de cookies (`assets/consent.js`). Sem aceite, nenhum evento é enviado. Todos os eventos abaixo saem de um único listener em `assets/track.js`.
+O GA é carregado assim que a página abre (`assets/consent.js`), antes da escolha no aviso de cookies. Quem clica em **Recusar** tem o GA desligado na hora e não é mais rastreado nas próximas visitas. Todos os eventos abaixo saem de um único listener em `assets/track.js`.
 
 ## Eventos
 
@@ -63,7 +63,7 @@ Links entre páginas do site **não usam UTM** (UTM em link interno cria uma ses
    | Plano | `plano` *(já criada em 23/10/2026)* |
 
    As dimensões só mostram dados a partir do dia em que são criadas. O evento pode levar até 24 h para aparecer na lista de parâmetros; se `section` não aparecer no seletor, digite o nome manualmente.
-3. **Testar:** Administrador → Exibição de dados → **DebugView**, ou Relatórios → Tempo real, aceitando os cookies no site.
+3. **Testar:** Administrador → Exibição de dados → **DebugView**, ou Relatórios → Tempo real.
 
 ## Links com UTM (para usar fora do site)
 

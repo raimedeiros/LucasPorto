@@ -1,7 +1,8 @@
 /* ==========================================================
    Aviso de cookies + Google Analytics (GA4)
-   - O GA só é carregado DEPOIS que a pessoa clica em "Aceitar".
-   - "Recusar" não carrega nada. A escolha fica salva no navegador.
+   - O GA é carregado assim que a página abre (antes da escolha).
+   - "Recusar" desliga o GA na hora e apaga os cookies dele; nas próximas
+     visitas ele nem é carregado. A escolha fica salva no navegador.
    - Uso: <script src="../assets/consent.js?v=1" data-privacy="../privacidade/" defer></script>
    - Para reabrir o aviso: window.lpConsent.reset()
    ========================================================== */
@@ -82,7 +83,7 @@
       save(value);
       box.remove();
       root.classList.remove('lp-consent-open');
-      if (value === 'granted') loadGA();
+      if (value === 'denied') disableGA();
     }
     box.querySelector('.lp-consent__ok').addEventListener('click', function () { close('granted'); });
     box.querySelector('.lp-consent__no').addEventListener('click', function () { close('denied'); });
@@ -101,18 +102,23 @@
     });
   }
 
+  // desliga o GA já carregado nesta visita e apaga os cookies dele
+  function disableGA() {
+    window['ga-disable-' + GA_ID] = true;
+    clearGACookies();
+  }
+
   window.lpConsent = {
     reset: function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
       clearGACookies();
-      if (gaLoaded) { location.reload(); return; } // descarrega o GA já ativo
-      showBanner();
+      location.reload(); // recarrega com o GA ativo e o aviso aberto
     }
   };
 
   var choice = read();
-  if (choice === 'granted') loadGA();
-  else if (choice !== 'denied') {
+  if (choice !== 'denied') loadGA();
+  if (!choice) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner);
     else showBanner();
   }

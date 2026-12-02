@@ -43,7 +43,7 @@ A cada novo `push` na `main`, o site é atualizado automaticamente.
 
 ## Google Analytics e aviso de cookies
 
-Todas as páginas carregam `assets/consent.js`, que mostra um aviso discreto de cookies. O Google Analytics (`G-3M9JLKCE6S`) só é carregado depois que a pessoa clica em **Aceitar**; em **Recusar**, nada é carregado. A escolha fica salva no navegador. Cliques em links de WhatsApp são registrados como evento `whatsapp_click` (com o plano, quando houver). Para trocar o ID, edite `GA_ID` no topo do arquivo.
+Todas as páginas carregam `assets/consent.js`, que mostra um aviso discreto de cookies. O Google Analytics (`G-3M9JLKCE6S`) é carregado assim que a página abre, antes da escolha; em **Recusar**, o GA é desligado na hora, os cookies `_ga` são apagados e ele não carrega mais nas próximas visitas. A escolha fica salva no navegador. Cliques em links de WhatsApp são registrados como evento `whatsapp_click` (com o plano, quando houver). Para trocar o ID, edite `GA_ID` no topo do arquivo.
 
 ## Onde editar
 
